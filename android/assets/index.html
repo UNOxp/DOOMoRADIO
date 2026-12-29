@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>КОМПРОМ</title>
+<link rel="stylesheet" href="style.css">
+<script src="i18n.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<main>
+<section id="page">
+<div class="hero">
+<div class="sky"><img alt="" src="receiver.png"></div>
+<header><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="6 4 86 56" aria-hidden="true"><path d="M19 13Q7 32 19 51 M28 13Q15 32 28 51 M37 14Q23 32 37 50 M44 19Q34 32 44 45 M53 19Q64 32 53 45 M61 14Q75 32 61 50 M70 13Q83 32 70 51 M79 13Q91 32 79 51 M43 10Q49 8 55 10 M43 54Q49 56 55 54" fill="none" stroke="#156cf9" stroke-width="5.8" stroke-linecap="round"/><circle fill="#ff8328" cx="49" cy="32" r="5.4"/></svg>КОМПРОМ</div>
+<div class="tools"><button class="glass" id="connect" data-a="link"><i data-icon="bt"></i><span>Подключить</span></button>
+<button class="glass round" aria-label="Настройки" data-a="settings"><i data-icon="tune"></i></button></div></header>
+<div class="now"><h1 id="title">Радио NS</h1>
+<div class="status"><b></b><span id="state">Нет соединения</span></div>
+<div class="arrows glass"><button data-a="prev" aria-label="Предыдущая станция"><i data-icon="back"></i></button><button data-a="next" aria-label="Следующая станция"><i data-icon="forward"></i></button></div></div>
+<div class="volume glass"><button data-a="mute" aria-label="Выключить звук"><i id="speaker" data-icon="volume"></i></button><input id="slider" aria-label="Громкость" type="range" min="0" max="1000" value="65"><output id="value">65%</output></div>
+</div>
+<div class="modes"><button data-a="sound"><i data-icon="pulse"></i>Звук</button><button data-a="midi"><i data-icon="keys"></i>MIDI<span id="clock"></span></button></div>
+<div class="list"><p id="note" hidden role="status"></p>
+<div class="heading"><h2 id="sectionTitle">Казахстан</h2><button class="lang-pill" aria-label="Язык радио" data-a="language"><span id="band">Русский</span><i data-icon="down"></i></button><button data-a="add" class="link"><i data-icon="plus"></i>Поток</button></div>
+<div id="channels"></div>
+<div id="signal" hidden><div id="meter"></div><span id="meterText">Уровень сигнала</span></div>
+
+</div>
+</section>
+<footer><div class="dock">
+<button aria-label="Эфир" data-a="radio" class="drop blue"><i data-icon="radio"></i></button>
+<button aria-label="Микрофон" data-a="mic" class="drop purple"><i data-icon="mic"></i></button>
+<button aria-label="Аудиофайл" data-a="file" class="drop orange"><i data-icon="folder"></i></button>
+<button aria-label="Тест пьезо" data-a="test" class="drop green"><i data-icon="pulse"></i></button>
+<div class="divider"></div>
+<button aria-label="Слушать" data-a="play" class="drop black"><i id="playIcon" data-icon="play"></i></button>
+</div></footer>
+</main>
+<div class="veil" hidden><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+<div class="heading"><h2 id="sheetTitle"></h2><button class="round close" data-a="close" aria-label="Закрыть"><i data-icon="close"></i></button></div>
+<div id="language" hidden><div class="langs" id="bands"></div><p>Выберите язык эфира. У некоторых станций есть передачи на нескольких языках.</p></div>
+<div id="sound" hidden>
+<div id="eq"></div>
+<div class="langs"><button data-a="test">Тест пьезо</button><button data-a="resetEQ">Сбросить</button></div>
+</div>
+<div id="midi" hidden>
+<div class="transport"><button data-a="midifile"><i data-icon="folder"></i>Открыть MIDI</button><button class="round" data-a="midiplay" aria-label="Пуск / пауза" id="mPlay"></button><button data-a="midistop" class="round" aria-label="Стоп"><i data-icon="stop"></i></button></div>
+<p id="timing"></p>
+<div id="synth"></div>
+<button class="reset" data-a="resetMidi">Сбросить</button>
+</div>
+<div id="settings" hidden>
+<div class="langs"><button data-a="sound">Звук</button><button data-a="midi">MIDI</button></div>
+<strong>Язык приложения</strong><div class="langs" id="locales"></div>
+<div class="soft"><strong>Приёмник</strong><p id="report"></p><button class="primary" data-a="link" id="link2">Подключить</button></div>
+<h3>Кнопки на корпусе</h3>
+<p>Нажмите слева или справа, чтобы сменить станцию. Удерживайте для регулировки громкости. Обе вместе включают эфир или ставят его на паузу.</p>
+<h3>Панель источников</h3>
+<div class="shortcuts"><button data-a="radio"><i data-icon="radio"></i>Эфир</button><button data-a="mic"><i data-icon="mic"></i>Микрофон</button><button data-a="file"><i data-icon="folder"></i>Аудиофайл</button><button data-a="test"><i data-icon="pulse"></i>Тест пьезо</button></div>
+<small>КОМПРОМ 1.2 · BLE · Моно 8 кГц</small></div>
+<form id="stream" hidden><label for="address">Прямая ссылка на MP3-поток</label><input id="address" type="url" autocomplete="off" placeholder="https://…" required maxlength="2048"><p id="hint">Нужен адрес HTTPS без плейлиста.</p><button class="primary" type="submit">Сохранить и выбрать</button><button type="button" class="remove" data-a="remove">Убрать из списка</button></form>
+<div id="voice" hidden><p>Голос будет слышен на приёмнике. Звук передаётся по BLE без шифрования и не сохраняется. При сворачивании приложения микрофон выключится.</p><button class="primary" data-a="speak">Включить микрофон</button></div>
+<div id="connectHelp" hidden><p id="connectText">Включите КОМПРОМ рядом с телефоном и разрешите поиск устройств Bluetooth.</p><button class="primary" data-a="link" id="link3">Найти приёмник</button></div>
+<div id="master" hidden><div id="gain"></div><div class="langs steps"><button data-a="less">-5%</button><button data-a="unity">100%</button><button data-a="more">+5%</button></div><p>Выше 100% возможно искажение звука.</p></div>
+</section></div>
+</body></html>
